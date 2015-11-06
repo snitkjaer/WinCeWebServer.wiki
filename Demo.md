@@ -1,7 +1,7 @@
 
 ![](https://github.com/snitkjaer/WinCeWebServer/blob/master/demo.jpg)
 
-Both C# subscribers and broker are running the web server. When an event is published, the broker will forward the message to its C# subscribers by sending POSt requests to the registered endpoints. Best practice for subscriber: one endpoint per event type
+Both C# subscribers and broker are running the web server. When an event is published, the broker will forward the message to its C# subscribers by sending POST requests to the registered endpoints. Best practice for subscriber: one endpoint per event type
 
         [Route(HttpMethod.POST, "/notify/position-change")]
         public void Notify(HttpRequest req, HttpResponse res)
@@ -10,7 +10,7 @@ Both C# subscribers and broker are running the web server. When an event is publ
             // do something
         }
 
-        [Route(HttpMethod.POST, "/notify/soemthing-change")]
+        [Route(HttpMethod.POST, "/notify/something-change")]
         public void Notify(HttpRequest req, HttpResponse res)
         {
             ...
