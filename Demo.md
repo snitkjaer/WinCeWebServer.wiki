@@ -1,12 +1,13 @@
 
 ![](https://github.com/snitkjaer/WinCeWebServer/blob/master/demo.jpg)
 
-Both C# subscribers and broker are running the web server so the broker can push the message to its C# subscribers by sending a POSt request the registered end point. Best practice: one endpoint per event
+Both C# subscribers and broker are running the web server. When an event is published, the broker will forward the message to its C# subscribers by sending POSt requests to the registered endpoints. Best practice for subscriber: one endpoint per event type
 
         [Route(HttpMethod.POST, "/notify/position-change")]
         public void Notify(HttpRequest req, HttpResponse res)
         {
             var data = req.ParseJSON<PublishedResource<PositionEvent>>();
+            // do something
         }
 
         [Route(HttpMethod.POST, "/notify/soemthing-change")]
@@ -15,4 +16,17 @@ Both C# subscribers and broker are running the web server so the broker can push
             ...
         }
 
-For C++ demo, the subscribers will periodically send request to the broker to check and pull data.
+        // how to subscribe an event
+        var data = new Subscription()
+        { 
+             ClientId = clientId,
+             Endpoint = string.Format("http://localhost:{0}/position-change", webConf.Port),
+             SubscribedEvent = "position"
+        };
+
+        WebClient.PostJsonAsync(
+             string.Format("http://localhost:{0}/subscribe", DefaultSettings.BrokerPort),
+             data,
+             OnSubscribed);
+
+For C++ demo, the subscribers basically periodically send requests to the broker to check and pull data.
